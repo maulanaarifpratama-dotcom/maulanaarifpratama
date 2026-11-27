@@ -12,6 +12,7 @@ import {
   languages,
 } from "../data/cv";
 import { contentPlan, shop, videoTabs } from "../data/content";
+import { brandSectors, channels } from "../data/trust";
 ---
 <Base
   title="CV | Maulana Arif Pratama"
@@ -65,6 +66,16 @@ import { contentPlan, shop, videoTabs } from "../data/content";
       <h2>Digital products and global e-commerce</h2>
       <p class="cv-list" style="margin-top: 12px;">{shop.lead} {shop.skills}</p>
       <ul class="cv-list">{shop.facts.map((f) => <li>{f}</li>)}</ul>
+
+      <h2>Brands handled</h2>
+      <ul class="cv-list">
+        {brandSectors.map((s) => <li><b>{s.sector}.</b> {s.brands.join(", ")}.</li>)}
+      </ul>
+
+      <h2>Profiles</h2>
+      <ul class="cv-list">
+        {channels.map((ch) => <li><b>{ch.label}</b>{ch.count && `, ${ch.count} followers`}: <a class="accent" href={ch.href}>{ch.href.replace("https://", "").replace(/\/$/, "")}</a></li>)}
+      </ul>
 
       <h2>Core expertise</h2>
       <ul class="cv-list">{capabilities.map((c) => <li><b>{c.t}.</b> {c.d}</li>)}</ul>

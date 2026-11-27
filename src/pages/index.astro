@@ -17,6 +17,7 @@ import {
   overview,
 } from "../data/work";
 import { videoTabs, contentPlan, shop } from "../data/content";
+import { about, channels, moments, brandLogos, brandSectors } from "../data/trust";
 
 const results = [
   ["22.3x", "Return on Tokopedia Ads for ACT Foundation", "Rp562.7M revenue from Rp25.3M spend.", "Dashboard"],
@@ -80,6 +81,28 @@ const groups = adsPortfolio.map((g) => ({
       </div>
     </section>
 
+    <!-- ABOUT: a face, three lines, and where to find me -->
+    <section id="about" class="about divider">
+      <div class="wrap about-grid">
+        <div class="about-portrait reveal">
+          <Shot img={about.portrait} alt={about.portraitAlt} sizes="300px" widths={[300, 600]} eager />
+        </div>
+        <div class="reveal">
+          <h2 class="display">Hello, I am Arif.</h2>
+          <ul class="about-lines">
+            {about.lines.map((l) => <li>{l}</li>)}
+          </ul>
+          <nav class="channels" aria-label="Social profiles">
+            {channels.map((ch) => (
+              <a href={ch.href} target="_blank" rel="noopener noreferrer" title={ch.checked ? `Followers read on ${ch.checked}` : undefined}>
+                <b>{ch.label}</b>{ch.count && <span>{ch.count}</span>}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </section>
+
     <!-- RESULTS -->
     <section id="results" class="divider">
       <div class="wrap">
@@ -110,6 +133,7 @@ const groups = adsPortfolio.map((g) => ({
             <a href="#sites">Brand sites</a>
             <a href="#property">Property</a>
             <a href="#creator">Creator</a>
+            <a href="#brands">Brands</a>
             <a href="#content">Video</a>
           </nav>
         </div>
@@ -205,6 +229,26 @@ const groups = adsPortfolio.map((g) => ({
             <p class="detail muted" style="margin-top: 8px; font-size: 0.9375rem;">{creator.tiktok.body}</p>
             <a class="link" href={creator.tiktok.href} target="_blank" rel="noopener noreferrer">{creator.tiktok.label} <Arrow /></a>
           </div>
+        </div>
+
+        <div class="sub-head reveal" id="brands">
+          <h3 class="display">Brands I have handled</h3>
+          <p>Logos where the brand gave me one. The full list, by sector, is below.</p>
+        </div>
+        <ul class="logos reveal" aria-label="Brand logos">
+          {brandLogos.map((b) => (
+            <li class={b.logo && b.logo.width === b.logo.height ? "sq" : ""} title={`${b.name}: ${b.note}`}>
+              {b.logo && <Image src={b.logo} alt={b.name} widths={[240]} sizes="120px" loading="lazy" decoding="async" />}
+            </li>
+          ))}
+        </ul>
+        <div class="sectors reveal">
+          {brandSectors.map((s) => (
+            <div>
+              <h3>{s.sector}</h3>
+              <ul>{s.brands.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -347,6 +391,18 @@ const groups = adsPortfolio.map((g) => ({
             <div class="reveal"><dt>{m.k}</dt><dd><b>{m.t}</b><span>{m.d}</span></dd></div>
           ))}
         </dl>
+        <div class="sub-head reveal" style="margin-top: clamp(56px, 7vw, 88px);">
+          <h3 class="display">Rooms I was in</h3>
+          <p>Summits and partner sessions I was invited to.</p>
+        </div>
+        <div class="moments">
+          {moments.map((m) => (
+            <figure class="reveal">
+              <Shot img={m.img} alt={m.alt} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" widths={[400, 800, 1200]} />
+              <figcaption><b>{m.title}</b><span>{m.where}</span></figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
 

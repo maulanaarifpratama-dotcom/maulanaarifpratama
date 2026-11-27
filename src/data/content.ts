@@ -97,6 +97,19 @@ export const videoTabs: VideoTab[] = [
     ],
   },
   {
+    id: "brandvideo",
+    label: "Brand videos",
+    blurb:
+      "Product and campaign videos for brands I handle: PalestinaID merchandise (tumblers, hijabs, bracelets shipped to 25 provinces) and Isra Amanah, an Umrah and Hajj travel branch, from hero film to pilgrim testimonial.",
+    clips: [
+      { id: "pal1", kind: "local", title: "PalestinaID tumbler: hot or cold?", note: "Product video, 17 s", poster: "/video/pal-tumbler.jpg", src: "/video/pal-tumbler.mp4", url: "https://www.palestina.id" },
+      { id: "pal2", kind: "local", title: "PalestinaID hijab, watermelon motif", note: "Product video, 22 s", poster: "/video/pal-hijab.jpg", src: "/video/pal-hijab.mp4", url: "https://www.palestina.id" },
+      { id: "pal3", kind: "local", title: "PalestinaID bracelet", note: "Product video, 16 s", poster: "/video/pal-gelang.jpg", src: "/video/pal-gelang.mp4", url: "https://www.palestina.id" },
+      { id: "isra1", kind: "local", title: "Isra Amanah, hero film", note: "Brand film, 15 s", poster: "/video/isra-hero.jpg", src: "/video/isra-hero.mp4", url: "https://www.israamanahtravel.com" },
+      { id: "isra2", kind: "local", title: "Isra Amanah, pilgrim testimonial", note: "Testimonial, first 40 s", poster: "/video/isra-testimoni.jpg", src: "/video/isra-testimoni.mp4", url: "https://www.israamanahtravel.com" },
+    ],
+  },
+  {
     id: "affiliate",
     label: "Affiliate and UGC",
     blurb:
