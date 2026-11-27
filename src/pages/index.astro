@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Shot from "../components/Shot.astro";
 import Arrow from "../components/Arrow.astro";
+import VideoCard from "../components/VideoCard.astro";
+import VideoDialog from "../components/VideoDialog.astro";
 import { profile, experience, adsPortfolio } from "../data/cv";
 import {
   platforms,
@@ -10,11 +12,11 @@ import {
   alsoBuilt,
   resin,
   creator,
-  motion,
   mendag,
   milestones,
   overview,
 } from "../data/work";
+import { videoTabs, contentPlan, shop } from "../data/content";
 
 const results = [
   ["22.3x", "Return on Tokopedia Ads for ACT Foundation", "Rp562.7M revenue from Rp25.3M spend.", "Dashboard"],
@@ -102,13 +104,13 @@ const groups = adsPortfolio.map((g) => ({
       <div class="wrap">
         <div class="section-head reveal">
           <h2 class="display">What I build and run.</h2>
-          <p>Four products I own, eight sites for brands and clinics, a building business, creator work and the content that feeds them. Every link was opened on 14 November 2026.</p>
+          <p>Four products I own, eight sites for brands and clinics, a building business and creator work. Every link was opened on 14 November 2026.</p>
           <nav class="chips" aria-label="Jump within Work">
             <a href="#platforms">Products</a>
             <a href="#sites">Brand sites</a>
             <a href="#property">Property</a>
             <a href="#creator">Creator</a>
-            <a href="#motion">Motion</a>
+            <a href="#content">Video</a>
           </nav>
         </div>
 
@@ -204,26 +206,86 @@ const groups = adsPortfolio.map((g) => ({
             <a class="link" href={creator.tiktok.href} target="_blank" rel="noopener noreferrer">{creator.tiktok.label} <Arrow /></a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Motion -->
-        <div class="sub-head reveal" id="motion">
-          <h3 class="display">{motion.title}</h3>
-          <p>{motion.body}</p>
+    <!-- VIDEO AND CONTENT -->
+    <section id="content" class="divider">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="display">Video I make, and the system behind it.</h2>
+          <p>Short vertical video for NGOs and brands, written, voiced, animated and published by me. Tap any clip to play it here.</p>
         </div>
-        <div class="split reveal" style="margin-top: 40px;">
-          <ul class="reels">
-            {motion.reels.map(([t, href]) => (
-              <li><a href={href} target="_blank" rel="noopener noreferrer"><span>{t}</span><Arrow /></a></li>
+
+        <div class="vtabs evtabs">
+          {videoTabs.map((t, i) => (
+            <input class="sr" type="radio" name="vtab" id={`vt-${i}`} checked={i === 0} aria-label={t.label} />
+          ))}
+          <div class="tablist">
+            {videoTabs.map((t, i) => (
+              <label for={`vt-${i}`}>{t.label}<span>{t.clips.length}</span></label>
             ))}
-            <li><a class="accent" href={motion.account.href} target="_blank" rel="noopener noreferrer"><span>All reels on {motion.account.label}</span><Arrow /></a></li>
-          </ul>
-          <div>
-            <ul class="pillars">
-              {motion.pillars.map(([t, d]) => (<li><b>{t}</b><span>{d}</span></li>))}
-            </ul>
-            <p class="pipeline">{motion.pipeline.join(", ")}.</p>
+          </div>
+          <div class="vpanels">
+            {videoTabs.map((t) => (
+              <div class="panel">
+                <p>{t.blurb} {t.account && <a href={t.account.href} target="_blank" rel="noopener noreferrer">{t.account.label}</a>}</p>
+                <ul class="vgrid">
+                  {t.clips.map((c) => <VideoCard clip={c} />)}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
+
+        <div class="plan">
+          <div class="reveal">
+            <h3 class="display">Planned, shipped, measured.</h3>
+            <ul class="fam" style="margin-top: 24px;">
+              {contentPlan.families.map(([t, d]) => (<li><b>{t}</b><span>{d}</span></li>))}
+            </ul>
+            <p class="pipe">{contentPlan.pipeline.join(", ")}.</p>
+          </div>
+          <div class="reveal">
+            <h3 class="display">What shipped, and when.</h3>
+            <dl class="cal" style="margin-top: 24px;">
+              {contentPlan.calendar.map(([d, what, n]) => (
+                <div><dt>{d}</dt><dd>{what}</dd><dd class="n tnum">{n} videos</dd></div>
+              ))}
+            </dl>
+            <p class="lesson"><b>What I learned.</b> {contentPlan.lesson}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL PRODUCTS -->
+    <section id="shop" class="divider">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="display">{shop.title}</h2>
+          <p>{shop.lead}</p>
+        </div>
+        <div class="split reveal shop-split">
+          <ul class="facts">
+            {shop.facts.map((f) => <li>{f}</li>)}
+          </ul>
+          <p class="skills">{shop.skills}</p>
+        </div>
+        <ul class="vgrid shop-grid">
+          {shop.products.map((p) => (
+            <li class="pcard">
+              <a class="frame" href={p.etsy} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.name} on Etsy`}>
+                <Image src={p.img} alt={`${p.name}, product cover`} widths={[200, 400]} sizes="200px" loading="lazy" decoding="async" format="webp" quality={80} />
+              </a>
+              <p class="vt">{p.name}</p>
+              <p class="vn">{p.line}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="shop-links">
+          {shop.links.map(([l, h]) => (<a class="link" href={h} target="_blank" rel="noopener noreferrer">{l} <Arrow /></a>))}
+        </p>
       </div>
     </section>
 
@@ -338,6 +400,8 @@ const groups = adsPortfolio.map((g) => ({
       </div>
     </section>
   </main>
+
+  <VideoDialog />
 
   <div class="m-cta"><a class="btn btn-primary" href="#contact">Let&rsquo;s talk</a></div>
 

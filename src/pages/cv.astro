@@ -11,6 +11,7 @@ import {
   organizations,
   languages,
 } from "../data/cv";
+import { contentPlan, shop, videoTabs } from "../data/content";
 ---
 <Base
   title="CV | Maulana Arif Pratama"
@@ -49,6 +50,21 @@ import {
           </article>
         ))}
       </div>
+
+      <h2>Video and content production</h2>
+      <p class="cv-list" style="margin-top: 12px;">
+        Short vertical video for NGOs and brands, written, voiced, animated and published by me. The clips play on the
+        <a class="accent" href="/#content">home page</a>.
+      </p>
+      <ul class="cv-list">
+        {videoTabs.map((t) => <li><b>{t.label}.</b> {t.blurb}</li>)}
+        {contentPlan.calendar.map(([d, what, n]) => <li><b>{d}.</b> {what} ({n} videos).</li>)}
+        <li>{contentPlan.lesson}</li>
+      </ul>
+
+      <h2>Digital products and global e-commerce</h2>
+      <p class="cv-list" style="margin-top: 12px;">{shop.lead} {shop.skills}</p>
+      <ul class="cv-list">{shop.facts.map((f) => <li>{f}</li>)}</ul>
 
       <h2>Core expertise</h2>
       <ul class="cv-list">{capabilities.map((c) => <li><b>{c.t}.</b> {c.d}</li>)}</ul>

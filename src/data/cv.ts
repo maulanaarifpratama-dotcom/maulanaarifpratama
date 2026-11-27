@@ -144,7 +144,17 @@ export const capabilities = [
     d: "On/off-page SEO, WordPress/Joomla/Drupal, 45+ websites shipped across NGO, education and commerce sectors, GA/GTM/Search Console, Ahrefs, Hotjar.",
   },
   {
-    k: "06",
+    k: "07",
+    t: "Video & Content Production",
+    d: "Short-form video for NGOs and brands: Remotion and three.js explainers, animated series, tutorials, talking-head monologues, UGC and affiliate video. Content plans, calendars and a measure-and-adjust routine across Instagram, YouTube, TikTok and Facebook.",
+  },
+  {
+    k: "08",
+    t: "Digital Products & Global E-commerce",
+    d: "Excel and Google Sheets systems for nonprofits sold in USD on Etsy and Gumroad: workbook design, Etsy SEO, dollar pricing and promotions, listing copy and mockups, Pinterest, and a bilingual acquisition site.",
+  },
+  {
+    k: "09",
     t: "Digital Fundraising",
     d: "Google Ad Grants, donor CRM, crowdfunding platform build, campaign storytelling - scaled Global Qurban into Indonesia's #1 Qurbani sales platform.",
   },

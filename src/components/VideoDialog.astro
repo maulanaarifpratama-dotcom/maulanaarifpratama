@@ -1,0 +1,69 @@
+---
+---
+<dialog id="vdialog" class="vdialog" aria-labelledby="vd-title">
+  <div class="vd-bar">
+    <p class="vd-title" id="vd-title"></p>
+    <button type="button" class="vd-close" id="vd-close">Close</button>
+  </div>
+  <div class="vd-stage" id="vd-stage"></div>
+  <p class="vd-foot"><a id="vd-open" href="#" target="_blank" rel="noopener noreferrer">Open the original post</a></p>
+</dialog>
+<script>
+  // One player for every clip. Nothing third-party loads until a card is tapped.
+  const dlg = document.getElementById("vdialog") as HTMLDialogElement | null;
+  const stage = document.getElementById("vd-stage") as HTMLElement | null;
+  const titleEl = document.getElementById("vd-title") as HTMLElement | null;
+  const openEl = document.getElementById("vd-open") as HTMLAnchorElement | null;
+  const closeBtn = document.getElementById("vd-close") as HTMLButtonElement | null;
+  let last: HTMLElement | null = null;
+
+  const embed: Record<string, (id: string) => string> = {
+    yt: (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`,
+    ig: (id) => `https://www.instagram.com/reel/${id}/embed/`,
+    tt: (id) => `https://www.tiktok.com/embed/v2/${id}`,
+  };
+
+  if (dlg && stage && titleEl && openEl) {
+    document.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>(".vbtn");
+      if (!b) return;
+      const { kind = "", src = "", title = "", url = "#" } = b.dataset;
+      last = b;
+      stage.replaceChildren();
+      stage.dataset.kind = kind;
+      dlg.classList.toggle("wide", kind === "yt");
+      let el: HTMLElement;
+      if (kind === "local") {
+        const v = document.createElement("video");
+        v.src = src;
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.preload = "auto";
+        el = v;
+      } else {
+        const f = document.createElement("iframe");
+        f.src = embed[kind](src);
+        f.title = title;
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        el = f;
+      }
+      stage.append(el);
+      titleEl.textContent = title;
+      openEl.href = url;
+      dlg.showModal();
+    });
+    // Stop playback and return focus to the card that opened the player.
+    dlg.addEventListener("close", () => {
+      if (dlg.open) return; // a newer player was opened before this event ran
+      stage.replaceChildren();
+      last?.focus();
+    });
+    // A click on the backdrop closes it.
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+    closeBtn?.addEventListener("click", () => dlg.close());
+  }
+</script>

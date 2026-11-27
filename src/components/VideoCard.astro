@@ -1,0 +1,40 @@
+---
+import type { Clip } from "../data/content";
+interface Props { clip: Clip }
+const { clip } = Astro.props;
+const wide = clip.kind === "yt";
+const label = { local: "", ig: "Instagram", yt: "YouTube", tt: "TikTok" }[clip.kind];
+---
+<li class:list={["vcard", { wide }]}>
+  <button
+    type="button"
+    class="vbtn"
+    data-kind={clip.kind}
+    data-src={clip.src}
+    data-title={clip.title}
+    data-url={clip.url}
+    aria-label={`Play: ${clip.title}`}
+  >
+    {clip.poster ? (
+      <img
+        src={clip.poster}
+        alt=""
+        width={wide ? 480 : 360}
+        height={wide ? 360 : 640}
+        loading="lazy"
+        decoding="async"
+        class={wide ? "vposter wide" : "vposter"}
+      />
+    ) : (
+      <span class="vtype">
+        <span class="vtype-title">{clip.title}</span>
+        <span class="vtype-src">{label}</span>
+      </span>
+    )}
+    <span class="vplay" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
+    </span>
+  </button>
+  <p class="vt">{clip.title}</p>
+  <p class="vn">{clip.note}</p>
+</li>

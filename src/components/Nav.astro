@@ -2,6 +2,8 @@
 const links = [
   ["/#results", "Results"],
   ["/#work", "Work"],
+  ["/#content", "Video"],
+  ["/#shop", "Shop"],
   ["/#evidence", "Evidence"],
   ["/#experience", "Experience"],
   ["/cv", "CV"],
@@ -40,7 +42,7 @@ const links = [
 
 <script>
   // Scroll-spy: mark the nav link of the section currently in view.
-  const ids = ["results", "work", "evidence", "recognition", "experience", "contact"];
+  const ids = ["results", "work", "content", "shop", "evidence", "recognition", "experience", "contact"];
   const map: Record<string, string> = { recognition: "evidence" };
   const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav-links a, .menu-panel a")];
   const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
