@@ -72,6 +72,16 @@ export const videoTabs: VideoTab[] = [
     ],
   },
   {
+    id: "learning",
+    label: "Learning videos",
+    blurb:
+      "Clinical-rotation (stase) assignment videos filmed by Rani at Puskesmas Ciseeng and edited by me with AI: step cards, live captions and speed ramps turn a long procedure into a clear lesson. Shared with permission.",
+    clips: [
+      { id: "infus", kind: "local", title: "Pemasangan infus pada ibu bersalin", note: "Stase 1, 2:41, edited with AI", poster: "/video/stase-infus.jpg", src: "/video/stase-infus.mp4", url: "" },
+      { id: "tt", kind: "local", title: "Imunisasi TT pada pasangan pranikah", note: "Stase 2, 2:16, edited with AI", poster: "/video/stase-tt.jpg", src: "/video/stase-tt.mp4", url: "" },
+    ],
+  },
+  {
     id: "monologue",
     label: "Monologue",
     blurb:

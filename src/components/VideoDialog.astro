@@ -51,7 +51,8 @@
       }
       stage.append(el);
       titleEl.textContent = title;
-      openEl.href = url;
+      openEl.href = url || "#";
+      (openEl.parentElement as HTMLElement).hidden = !url;
       dlg.showModal();
     });
     // Stop playback and return focus to the card that opened the player.

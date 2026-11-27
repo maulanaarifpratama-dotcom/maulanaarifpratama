@@ -513,3 +513,11 @@ section { padding-block: clamp(64px, 8.5vw, 112px); }
 .vtabs input:nth-of-type(4):focus-visible ~ .tablist label:nth-child(4),
 .vtabs input:nth-of-type(5):focus-visible ~ .tablist label:nth-child(5),
 .vtabs input:nth-of-type(6):focus-visible ~ .tablist label:nth-child(6) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.vtabs input:nth-of-type(7):checked ~ .vpanels > .panel:nth-child(7),
+.vtabs input:nth-of-type(8):checked ~ .vpanels > .panel:nth-child(8) { display: block; }
+.vtabs input:nth-of-type(7):checked ~ .tablist label:nth-child(7),
+.vtabs input:nth-of-type(8):checked ~ .tablist label:nth-child(8) { color: var(--accent-fg); background: var(--fg); border-color: var(--fg); }
+.vtabs input:nth-of-type(7):checked ~ .tablist label:nth-child(7) span,
+.vtabs input:nth-of-type(8):checked ~ .tablist label:nth-child(8) span { color: var(--accent-fg); }
+.vtabs input:nth-of-type(7):focus-visible ~ .tablist label:nth-child(7),
+.vtabs input:nth-of-type(8):focus-visible ~ .tablist label:nth-child(8) { outline: 2px solid var(--accent); outline-offset: 3px; }
